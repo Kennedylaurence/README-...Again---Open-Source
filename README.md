@@ -40,3 +40,5 @@ Contributions and suggestions are welcome!
 Here is an example of README...Again analyzing a project:
 
 ![README...Again example output](IMG_2605.jpeg)
+
+Note: The current documentation score is based on a simple keyword check for common README sections. It is intended as a helpful starting point and does not represent a complete assessment of documentation quality.
