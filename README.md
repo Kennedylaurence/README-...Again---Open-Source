@@ -43,23 +43,34 @@ Here is an example of README...Again analyzing a project:
 
 Note: The current documentation score is based on a simple keyword check for common README sections. It is intended as a helpful starting point and does not represent a complete assessment of documentation quality.
 
-Installation
 
-1. Make sure Python 3 is installed.
-2. Clone this repository:
+## Installation
 
-git clone YOUR-REPOSITORY-URL
+Make sure Python 3 is installed.
 
-3. Open the project folder:
+Clone this repository:
 
-cd readme-again
+```bash
+git clone https://github.com/Kennedylaurence/README-...Again---Open-Source.git
+```
 
-Usage
+Open the project folder:
 
-Run the analyzer with:
+```bash
+cd README-...Again---Open-Source
+```
 
+## Usage
+
+Run the analyzer:
+
+```bash
 python readme_doctor.py README.md
+```
 
-Replace README.md with the path to the README file you want to analyze.
+You can replace `README.md` with the path to another README file.
 
-No external Python packages are required.
+## Requirements
+
+- Python 3
+- No external dependencies required
