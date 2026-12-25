@@ -34,3 +34,9 @@ This project is licensed under the MIT License.
 ## Contributing
 
 Contributions and suggestions are welcome!
+
+## Example output
+
+Here is an example of README...Again analyzing a project:
+
+![README...Again example output](IMG_2605.jpeg)
