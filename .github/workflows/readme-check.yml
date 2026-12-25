@@ -1,0 +1,45 @@
+
+name: README quality checks
+
+on:
+  push:
+    paths:
+      - "README.md"
+      - "readme_doctor.py"
+      - "tests/**"
+      - ".github/workflows/readme-check.yml"
+
+  pull_request:
+    paths:
+      - "README.md"
+      - "readme_doctor.py"
+      - "tests/**"
+      - ".github/workflows/readme-check.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-check:
+    name: Check README and tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        run: python -m py_compile readme_doctor.py tests/test_readme_doctor.py
+
+      - name: Run README checks
+        run: python readme_doctor.py README.md --strict
+
+      - name: Run automated tests
+        run: python -m unittest discover -s tests -v
