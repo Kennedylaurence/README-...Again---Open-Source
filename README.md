@@ -60,7 +60,7 @@ Open the project folder:
 cd README-...Again---Open-Source
 ```
 
-## Usage
+## Example output
 
 Run the analyzer:
 
