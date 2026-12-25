@@ -3,6 +3,8 @@
 
 **Make every open-source project easier to understand.**
 
+## Project description
+
 README...Again is a free, open-source Python tool that helps developers check the structure and completeness of README documentation.
 
 It identifies missing documentation sections, performs basic Markdown checks, and provides clear feedback to help maintainers improve their project documentation.
