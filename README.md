@@ -1,2 +1,36 @@
-# README-...Again---Open-Source
-README…Again – Open Source is a free, community-driven tool that helps developers analyze, improve, and maintain high-quality README documentation for open-source projects.
+# README...Again – Open Source
+
+Make every open-source project easier to understand.
+
+README...Again is a free, community-driven tool that helps developers analyze and improve README documentation.
+
+## Features
+
+- Checks for common README sections
+- Identifies missing documentation
+- Calculates a simple documentation score
+- Provides a starting point for improving project documentation
+
+## Usage
+
+Run the tool with Python:
+
+python readme_doctor.py README.md
+
+## Checks
+
+The tool currently checks for:
+
+- Project description
+- Installation instructions
+- Usage instructions
+- License information
+- Contribution guidance
+
+## License
+
+This project is licensed under the MIT License.
+
+## Contributing
+
+Contributions and suggestions are welcome!
