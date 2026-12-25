@@ -18,10 +18,11 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 
-VERSION = "2.1.0"
+VERSION = "2.1.1"
 
 REQUIRED_SECTIONS = {
     "Project description": {
+        "project description",
         "description",
         "about",
         "overview",
@@ -53,7 +54,9 @@ REQUIRED_SECTIONS = {
 }
 
 FENCE_PATTERN = re.compile(r"^ {0,3}(`{3,}|~{3,})")
-ATX_HEADING_PATTERN = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.+?)\s*#*\s*$")
+ATX_HEADING_PATTERN = re.compile(
+    r"^ {0,3}(#{1,6})[ \t]+(.+?)\s*#*\s*$"
+)
 SETEXT_HEADING_PATTERN = re.compile(r"^ {0,3}(=+|-+)\s*$")
 
 REFERENCE_DEFINITION_PATTERN = re.compile(
@@ -78,12 +81,12 @@ def normalize_text(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
 
 
-def is_fence_line(line: str) -> re.Match | None:
+def is_fence_line(line: str):
     """Return a Markdown code-fence match, if present."""
     return FENCE_PATTERN.match(line)
 
 
-def extract_document(content: str) -> tuple[list[dict], list[tuple[int, str]], dict]:
+def extract_document(content: str):
     """Extract headings, link destinations and reference definitions.
 
     Fenced code blocks are ignored.
@@ -96,7 +99,45 @@ def extract_document(content: str) -> tuple[list[dict], list[tuple[int, str]], d
     in_fence = False
     fence_character = None
     fence_length = 0
+    previous_line = ""
 
+    # First pass: collect reference definitions.
+    for line_number, line in enumerate(lines, start=1):
+        fence_match = is_fence_line(line)
+
+        if fence_match:
+            marker = fence_match.group(1)
+            character = marker[0]
+            length = len(marker)
+
+            if not in_fence:
+                in_fence = True
+                fence_character = character
+                fence_length = length
+            elif character == fence_character and length >= fence_length:
+                in_fence = False
+                fence_character = None
+                fence_length = 0
+
+            continue
+
+        if in_fence:
+            continue
+
+        definition = REFERENCE_DEFINITION_PATTERN.match(line)
+
+        if definition:
+            label = normalize_text(definition.group(1))
+            destination = definition.group(2) or definition.group(3)
+            reference_definitions[label] = (
+                line_number,
+                destination,
+            )
+
+    # Second pass: collect headings and links.
+    in_fence = False
+    fence_character = None
+    fence_length = 0
     previous_line = ""
 
     for line_number, line in enumerate(lines, start=1):
@@ -123,17 +164,12 @@ def extract_document(content: str) -> tuple[list[dict], list[tuple[int, str]], d
             previous_line = ""
             continue
 
-        # Reference definitions, e.g. [guide]: docs/guide.md
-        definition = REFERENCE_DEFINITION_PATTERN.match(line)
-        if definition:
-            label = normalize_text(definition.group(1))
-            destination = definition.group(2) or definition.group(3)
-            reference_definitions[label] = (line_number, destination)
+        if REFERENCE_DEFINITION_PATTERN.match(line):
             previous_line = ""
             continue
 
-        # ATX headings, e.g. ## Installation
         heading_match = ATX_HEADING_PATTERN.match(line)
+
         if heading_match:
             headings.append({
                 "level": len(heading_match.group(1)),
@@ -141,34 +177,40 @@ def extract_document(content: str) -> tuple[list[dict], list[tuple[int, str]], d
                 "line": line_number,
             })
         else:
-            # Setext headings, e.g. Installation followed by ======
             setext_match = SETEXT_HEADING_PATTERN.match(line)
+
             if setext_match and previous_line.strip():
                 headings.append({
-                    "level": 1 if setext_match.group(1).startswith("=") else 2,
+                    "level": (
+                        1 if setext_match.group(1).startswith("=") else 2
+                    ),
                     "title": previous_line.strip(),
                     "line": line_number - 1,
                 })
 
-        # Remove inline code before scanning for links.
         cleaned_line = re.sub(r"`+.*?`+", "", line)
 
         for match in INLINE_LINK_PATTERN.finditer(cleaned_line):
             destination = match.group(1) or match.group(2)
-            if destination:
-                link_destinations.append((line_number, destination))
 
-        # Reference-style links, e.g. [guide] or [guide][docs]
+            if destination:
+                link_destinations.append(
+                    (line_number, destination)
+                )
+
         for match in REFERENCE_LINK_PATTERN.finditer(cleaned_line):
             label = match.group(2) or match.group(1)
             normalized_label = normalize_text(label)
 
-            if normalized_label in reference_definitions:
+            end = match.end()
+
+            if (
+                end < len(cleaned_line)
+                and cleaned_line[end:end + 1] == "("
+            ):
                 continue
 
-            # Avoid treating inline links as reference links.
-            end = match.end()
-            if end < len(cleaned_line) and cleaned_line[end:end + 1] == "(":
+            if normalized_label in reference_definitions:
                 continue
 
             link_destinations.append(
@@ -180,7 +222,7 @@ def extract_document(content: str) -> tuple[list[dict], list[tuple[int, str]], d
     return headings, link_destinations, reference_definitions
 
 
-def check_required_sections(headings: list[dict]) -> list[dict]:
+def check_required_sections(headings: list) -> list:
     """Check that required sections exist as Markdown headings."""
     normalized_headings = {
         normalize_text(item["title"]) for item in headings
@@ -204,8 +246,8 @@ def check_required_sections(headings: list[dict]) -> list[dict]:
     return results
 
 
-def check_title(headings: list[dict]) -> dict:
-    """Check whether the document contains exactly one top-level heading."""
+def check_title(headings: list) -> dict:
+    """Check whether the document contains exactly one H1 heading."""
     top_level = [
         item for item in headings if item["level"] == 1
     ]
@@ -220,7 +262,10 @@ def check_title(headings: list[dict]) -> dict:
     if not top_level:
         message = "No H1 project title was found."
     else:
-        message = f"Found {len(top_level)} H1 headings; expected exactly one."
+        message = (
+            f"Found {len(top_level)} H1 headings; "
+            "expected exactly one."
+        )
 
     return {
         "check": "Main project title",
@@ -229,7 +274,7 @@ def check_title(headings: list[dict]) -> dict:
     }
 
 
-def check_heading_hierarchy(headings: list[dict]) -> dict:
+def check_heading_hierarchy(headings: list) -> dict:
     """Detect heading-level jumps such as H1 directly to H3."""
     problems = []
     previous_level = 0
@@ -256,8 +301,8 @@ def check_heading_hierarchy(headings: list[dict]) -> dict:
     }
 
 
-def check_duplicate_headings(headings: list[dict]) -> dict:
-    """Report duplicate headings at the same normalized text."""
+def check_duplicate_headings(headings: list) -> dict:
+    """Report duplicate headings."""
     seen = {}
     duplicates = []
 
@@ -285,7 +330,7 @@ def check_duplicate_headings(headings: list[dict]) -> dict:
 
 def check_local_links(
     readme_path: Path,
-    destinations: list[tuple[int, str]],
+    destinations: list,
     reference_definitions: dict,
 ) -> dict:
     """Check whether local Markdown targets exist."""
@@ -300,8 +345,8 @@ def check_local_links(
 
             if definition is None:
                 problems.append(
-                    f"Line {line_number}: undefined Markdown reference "
-                    f"'{label}'."
+                    f"Line {line_number}: undefined Markdown "
+                    f"reference '{label}'."
                 )
                 continue
 
@@ -315,7 +360,6 @@ def check_local_links(
             )
             continue
 
-        # Ignore external links and in-page anchors.
         if destination.startswith("#"):
             continue
 
@@ -332,7 +376,9 @@ def check_local_links(
         if not local_path:
             continue
 
-        target = (readme_path.parent / local_path).resolve()
+        target = (
+            readme_path.parent / local_path
+        ).resolve()
 
         if not target.exists():
             problems.append(
