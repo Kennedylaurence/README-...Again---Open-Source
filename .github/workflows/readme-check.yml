@@ -22,8 +22,34 @@ permissions:
   contents: read
 
 jobs:
-  quality-check:
-    name: Check README and tests
+  automated-tests:
+    name: Automated tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile readme_doctor.py
+          python -m py_compile tests/test_readme_doctor.py
+
+      - name: Run automated tests
+        run: python -m unittest discover -s tests -v
+
+  readme-quality:
+    name: Strict README quality check
     runs-on: ubuntu-latest
 
     steps:
@@ -36,10 +62,7 @@ jobs:
           python-version: "3.12"
 
       - name: Check Python syntax
-        run: python -m py_compile readme_doctor.py tests/test_readme_doctor.py
+        run: python -m py_compile readme_doctor.py
 
       - name: Run README checks
         run: python readme_doctor.py README.md --strict
-
-      - name: Run automated tests
-        run: python -m unittest discover -s tests -v
