@@ -1,7 +1,7 @@
 
 # README...Again – Open Source
 
-Make every open-source project easier to understand.
+**Make every open-source project easier to understand.**
 
 ## Project description
 
@@ -103,7 +103,7 @@ For example:
 
 All checks currently have equal weight.
 
-Important: This score is a basic structural completeness indicator. It does not measure writing quality, technical accuracy, accessibility, or the overall usefulness of documentation.
+**Important:** This score is a basic structural completeness indicator. It does not measure writing quality, technical accuracy, accessibility, or the overall usefulness of documentation.
 
 ## Automated tests
 
@@ -117,9 +117,9 @@ The tests cover required sections, heading structure, duplicate headings, local 
 
 ## GitHub Actions
 
-This repository includes GitHub Actions workflows for automated README checks and tests.
+This repository uses GitHub Actions to run automated tests on Python 3.11 and 3.12.
 
-The automated tests run on Python 3.11 and 3.12. The strict README check runs independently, so a README failure does not prevent the test results from being reported.
+The README quality check runs independently from the automated tests. This means a README check failure does not prevent the test results from being reported.
 
 ## Limitations
 
