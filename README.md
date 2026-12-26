@@ -1,33 +1,51 @@
 
 # README...Again – Open Source
 
-**Make every open-source project easier to understand.**
+**Documentation quality checks for every repository.**
+
+README...Again is a lightweight Python command-line tool that checks README files for common structural and technical documentation issues.
+
+It helps developers maintain consistent documentation and integrate automated README quality checks into their development workflows.
 
 ## Project description
 
-README...Again is a free, open-source Python tool that checks README documentation for common structural issues and missing local references.
+A README is often the first point of contact between a software project and its users. Missing information, broken local references, and inconsistent heading structures can make a project harder to understand and use.
 
-It provides deterministic checks and clear feedback to help developers and maintainers improve the completeness and structure of their project documentation.
+README...Again helps identify these issues through deterministic checks that can be repeated locally or automatically in a CI workflow.
+
+The tool is designed to be lightweight, transparent, and easy to integrate into existing Python projects.
+
+## Latest report
+
+The following screenshot shows README...Again version 2.2.0 running a successful documentation check.
+
+![README...Again documentation report showing 9 passed checks and a completeness score of 100/100](IMG_2634.jpeg)
+
+The displayed result is from the standard command-line mode:
+
+```bash
+python readme_doctor.py README.md
+```
 
 ## Features
 
-- Checks for five common README sections
-- Verifies that exactly one main project title exists
-- Detects duplicate Markdown headings
-- Checks Markdown heading hierarchy
-- Checks local links and referenced image files
-- Recognizes common Markdown reference links
-- Calculates a simple documentation completeness score
-- Supports human-readable and JSON reports
-- Offers a strict mode for automated checks
-- Runs locally using only the Python standard library
-- Includes automated unit tests
-- Supports integration with GitHub Actions
+- Checks for a main project title.
+- Checks for a project description.
+- Checks for installation instructions.
+- Checks for usage instructions.
+- Checks for license information.
+- Checks for contribution guidance.
+- Detects Markdown heading hierarchy problems.
+- Detects duplicate headings.
+- Checks local links and image file references.
+- Supports JSON output for machine-readable reports.
+- Supports strict mode for CI pipelines.
+- Uses Python's standard library without additional runtime dependencies.
 
 ## Requirements
 
-- Python 3.11 or newer
-- No external Python dependencies
+- Python 3.11 or newer.
+- No external Python packages are required.
 
 ## Installation
 
@@ -37,111 +55,91 @@ Clone the repository:
 git clone https://github.com/Kennedylaurence/README-...Again---Open-Source.git
 ```
 
-Open the project directory:
+Navigate into the project directory:
 
 ```bash
 cd README-...Again---Open-Source
 ```
 
+No additional package installation is necessary.
+
 ## Usage
 
-Analyze the README in the current directory:
+Run the README checker:
 
 ```bash
 python readme_doctor.py README.md
 ```
 
-You can also specify another Markdown file:
-
-```bash
-python readme_doctor.py path/to/README.md
-```
-
-### Available options
-
-Output the report as JSON:
-
-```bash
-python readme_doctor.py README.md --json
-```
-
-Enable strict mode. The program exits with status code `1` if any check fails:
+Run the checks in strict mode:
 
 ```bash
 python readme_doctor.py README.md --strict
 ```
 
-Display the installed version:
+Generate a JSON report:
+
+```bash
+python readme_doctor.py README.md --json
+```
+
+Display the tool version:
 
 ```bash
 python readme_doctor.py --version
 ```
 
-## Checks
+## GitHub Actions integration
 
-README...Again currently performs nine checks:
+README...Again includes a GitHub Actions workflow that automatically runs the automated tests and README quality checks.
 
-1. Main project title
-2. Project description
-3. Installation instructions
-4. Usage instructions
-5. License information
-6. Contribution guidance
-7. Markdown heading hierarchy
-8. Duplicate headings
-9. Local links and image files
+This makes it possible to detect common documentation problems during repository development.
 
-## Documentation completeness score
-
-The tool calculates a simple score based on the proportion of successful checks.
-
-For example:
-
-- 9 successful checks out of 9: 100/100
-- 8 successful checks out of 9: 89/100
-- 7 successful checks out of 9: 78/100
-
-All checks currently have equal weight.
-
-**Important:** This score is a basic structural completeness indicator. It does not measure writing quality, technical accuracy, accessibility, or the overall usefulness of documentation.
+The strict mode can be used to make README quality checks part of a CI workflow.
 
 ## Automated tests
 
-Run the test suite from the repository root:
+The project includes automated tests using Python's built-in `unittest` framework.
+
+Run the test suite with:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The tests cover required sections, heading structure, duplicate headings, local files, images, Markdown references, error handling, JSON output, strict mode, and the repository's own README.
+## Understanding the report
 
-## GitHub Actions
+README...Again provides a report containing:
 
-This repository uses GitHub Actions to run automated tests on Python 3.11 and 3.12.
+- Individual PASS or FAIL results.
+- A summary of passed and failed checks.
+- A total number of checks.
+- A completeness score.
 
-The README quality check runs independently from the automated tests. This means a README check failure does not prevent the test results from being reported.
+A score of 100/100 means that all checks implemented by the tool passed. It does not mean that the documentation is complete in every possible sense.
 
-## Limitations
+## Scope and limitations
 
-README...Again is a lightweight Markdown checker, not a complete Markdown parser.
+README...Again focuses on structural and technical README checks.
 
-- External websites are not contacted or checked for availability.
-- Complex or multiline Markdown link syntax may not be fully recognized.
-- In-page anchors are not checked against actual heading IDs.
-- The completeness score does not represent the quality of the written content.
+It does not:
+
+- Evaluate writing quality or readability.
+- Verify whether technical claims are correct.
+- Determine whether installation instructions actually work.
+- Guarantee that external websites are reachable.
+- Replace human documentation reviews.
+
+Its purpose is to provide repeatable checks for common README issues, not to replace editorial or technical review.
 
 ## Contributing
 
-Contributions, bug reports, and suggestions are welcome.
+Contributions, suggestions, bug reports, and improvements are welcome.
 
-To contribute:
+If you find a problem or have an idea for an improvement, please open a GitHub Issue.
 
-1. Fork the repository.
-2. Create a branch for your changes.
-3. Make your improvements.
-4. Run the automated tests.
-5. Open a pull request describing your changes.
+Pull requests are welcome. Please run the automated tests before submitting changes.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
