@@ -26,7 +26,7 @@ It provides deterministic checks and clear feedback to help developers and maint
 
 ## Requirements
 
-- Python 3.9 or newer
+- Python 3.11 or newer
 - No external Python dependencies
 
 ## Installation
@@ -119,7 +119,7 @@ The tests cover required sections, heading structure, duplicate headings, local 
 
 This repository includes GitHub Actions workflows for automated README checks and tests.
 
-The automated tests run on Python 3.9 and 3.12. The strict README check runs independently, so a README failure does not prevent the test results from being reported.
+The automated tests run on Python 3.11 and 3.12. The strict README check runs independently, so a README failure does not prevent the test results from being reported.
 
 ## Limitations
 
