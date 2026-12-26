@@ -64,7 +64,7 @@ README...Again currently checks for:
 
 The checks are intended to identify common documentation issues. They do not replace a complete manual review.
 
-## Example output
+## Running the analyzer
 
 The screenshot below shows an example of README...Again analyzing a project.
 
