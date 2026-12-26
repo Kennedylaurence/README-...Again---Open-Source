@@ -1,7 +1,9 @@
 
 # README...Again – Open Source
 
-**Make every open-source project easier to understand.**
+Make every open-source project easier to understand.
+
+## Project description
 
 README...Again is a free, open-source Python tool that checks README documentation for common structural issues and missing local references.
 
@@ -101,7 +103,7 @@ For example:
 
 All checks currently have equal weight.
 
-**Important:** This score is a basic structural completeness indicator. It does not measure writing quality, technical accuracy, accessibility, or the overall usefulness of documentation.
+Important: This score is a basic structural completeness indicator. It does not measure writing quality, technical accuracy, accessibility, or the overall usefulness of documentation.
 
 ## Automated tests
 
@@ -111,13 +113,13 @@ Run the test suite from the repository root:
 python -m unittest discover -s tests -v
 ```
 
-The tests cover required sections, heading structure, duplicate headings, local files, images, Markdown references, error handling, JSON output, and strict mode.
+The tests cover required sections, heading structure, duplicate headings, local files, images, Markdown references, error handling, JSON output, strict mode, and the repository's own README.
 
 ## GitHub Actions
 
-This repository includes a GitHub Actions workflow for automated README checks and tests.
+This repository includes GitHub Actions workflows for automated README checks and tests.
 
-The workflow helps identify documentation and test failures during the development process.
+The automated tests run on Python 3.9 and 3.12. The strict README check runs independently, so a README failure does not prevent the test results from being reported.
 
 ## Limitations
 
